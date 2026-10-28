@@ -166,7 +166,13 @@
                 >
                   <template #bodyCell="{ column, text, record }">
                     <template v-if="column.dataIndex !== 'operation'">
-                      {{ text }}
+                      <a
+                        :href="obtenerUrlArchivo(text)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {{ text }}
+                      </a>
                     </template>
                   </template>
                 </a-table>
@@ -575,6 +581,13 @@ const validarIBAN = () => {
   return '';
 };
 
+function obtenerUrlArchivo(fichero) {
+  debugger;
+  //Abrimos el archivo PDF adjunto
+  const subdominio = window.location.href.includes('web.') ? 'web' : 'webdes';
+  return `https://${subdominio}.lubasa.net/asp/SP/SP/asp/upload/${st.dt.id}_${fichero}`;
+}
+
 function mod97(iban) {
   const rearranged = iban.slice(4) + iban.slice(0, 4);
   const numeric = rearranged
@@ -604,9 +617,9 @@ const validaciones = async () => {
       break;
   }
 
-  //	Para tiposolicitud = 1 es oblgatorio el pedido si el importe es igual o superior a 3000€
-  if (st.dt.tipoSolicitud === '1' && st.dt.importe >= 3000 && st.dt.numPedido.trim() === '') {
-    errValidacion.push('Para importes iguales o superiores a 3.000€ debe de indicar el  Nº de Pedido.');
+  //	Para tiposolicitud = 1 es oblgatorio el pedido si el importe es igual o superior a 1000€
+  if (st.dt.tipoSolicitud === '1' && st.dt.importe >= 1000 && st.dt.numPedido.trim() === '') {
+    errValidacion.push('Para importes iguales o superiores a 1.000€ debe de indicar el  Nº de Pedido.');
     st.dt.tipoImputacion = 'P';
   }
 

@@ -12,6 +12,8 @@ export const useStore = defineStore('store', () => {
     optSociedades: [],
     optSociedadesUTE: [],
     optSociedadesNoUTE: [],
+    numcontrol: '', //usuario logueado
+    login: '', //login empleado logueado
   });
 
   const initialState = {
@@ -44,6 +46,8 @@ export const useStore = defineStore('store', () => {
     iban_cuenta: '',
     fec_pago: '',
     justif_pago: false,
+    justif_destinat: '',
+    justif_motivo: '',
     doc_contabilizado: '',
     observa: '',
     solicitudes: [], //tabla/grid  (pantalla principal búsqueda solicitudes)
@@ -187,6 +191,8 @@ export const useStore = defineStore('store', () => {
       dt.ficheros = data.ficheros;
       dt.fec_pago = data.fec_pago;
       dt.justif_pago = data.justif_pago === 'X';
+      dt.justif_destinat = data.justif_destinat;
+      dt.justif_motivo = data.justif_motivo;
       dt.inmovilizado = data.inmovilizado === 'X';
       dt.estado = data.estado;
       dt.soc_pagadora = data.soc_pagadora;
@@ -298,13 +304,15 @@ export const useStore = defineStore('store', () => {
       nomprov: dt.nomProv,
       nifProv: dt.nifProv,
       receptor_pago: dt.receptor_pago,
-      estado: dt.estado,
+      // estado: dt.estado,
       viaPago: dt.viaPago,
       tipoSolPago: dt.tipoSolicitud,
       iban: dt.iban,
       observa: dt.observa,
       inmovilizado: dt.inmovilizado ? 'X' : '',
       justif_pago: dt.justif_pago ? 'X' : '',
+      justif_destinat: dt.justif_destinat,
+      justif_motivo: dt.justif_motivo,
       fec_pago: fechaSap(dt.fec_pago),
       textoImputacion: dt.textoElementoImputacion,
       textoTipoSolicitud: textoTipoSolicitud,

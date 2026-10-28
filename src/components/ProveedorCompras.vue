@@ -200,10 +200,10 @@ const openModal = (value) => {
     return message.error('No es posible modificar el proveedor porque tiene un pedido asignado', 3);
   }
 
-  // No dejamos seleccionar proveedor si es tipo 1 y el importe es mayor o igual a 3000  ya que debe tener un pedido asociado
-  if (st.dt.tipoSolicitud === '1' && st.dt.importe >= 3000) {
+  // No dejamos seleccionar proveedor si es tipo 1 y el importe es mayor o igual a 1000  ya que debe tener un pedido asociado
+  if (st.dt.tipoSolicitud === '1' && st.dt.importe >= 1000) {
     return message.error(
-      'Tipo Solicitud "Pago Factura" con importe mayor o igual a 3000, debe indicar un número de pedido',
+      'Tipo Solicitud "Pago Factura" con importe mayor o igual a 1000, debe indicar un número de pedido',
       3,
     );
   }

@@ -18,6 +18,10 @@
     </a-layout-content>
   </a-layout> -->
   <header>Solicitud de Pago</header>
+
+  <a-modal v-model:visible="sinAcceso" title="Solicitud de Pago" :footer="null" :closable="false" :maskClosable="false">
+    <h3 style="color: red">No tiene acceso a la aplicación.</h3>
+  </a-modal>
   <div class="contenedor">
     <RouterView />
   </div>
@@ -28,12 +32,18 @@
 import { RouterView } from 'vue-router';
 import { useStore } from './stores/store';
 import { httpJSONP } from './helpers/http';
+import { ref } from 'vue';
+import { urlParam } from './helpers/varios';
 
 // Rutas & Store
 const st = useStore();
 
+//Control de acceso, se utilizará solo en la fase de pruebas, luego podrá entrar todo el mundo
+const sinAcceso = ref(false);
+
 const inicio = async () => {
   //Es la  primera función que se ejecuta al cargar la aplicación
+  await accesos();
 
   //Obtenemos T=TODAS las sociedades
   const socsTodas = await httpJSONP('Busquedas_jsonp.asp', { empresas: 'T' });
@@ -61,6 +71,16 @@ const inicio = async () => {
       return { label: label.trim(), value: value.trim() };
     })
     .sort((a, b) => a.label.localeCompare(b.label));
+};
+
+const accesos = async () => {
+  const numcontrol = urlParam('numcontrol'); //útil solo si yo emulo a otros usuarios
+  const payload = { acceso: numcontrol ? numcontrol : 'X' };
+  const response = await httpJSONP('busquedas_jsonp.asp', payload);
+  debugger;
+  sinAcceso.value = !response[0].acceso;
+  st.gb.numcontrol = response[0].numcontrol; //usuario logueado
+  st.gb.login = response[0].login; //login empleado logueado
 };
 
 inicio();

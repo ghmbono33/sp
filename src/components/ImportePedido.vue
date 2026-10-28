@@ -131,9 +131,11 @@ const onBlurPedido = async () => {
       const url = 'Busquedas_JSONP.asp';
       const payload = { numpedido: st.dt.numPedido };
       dataProv.value = await httpJSONP(url, payload);
-      if (dataProv.value.proveedor === '') {
-        message.error('Nº de pedido inexistente');
+      if (dataProv.value.borrado === 'S' || dataProv.value.proveedor === '') {
+        message.error('El pedido no existe o ha sido borrado');
+        return;
       }
+
       st.dt.codProv = dataProv.value.proveedor;
       st.dt.nomProv = dataProv.value.nomProveedor;
       st.dt.nifProv = dataProv.value.cifProveedor;

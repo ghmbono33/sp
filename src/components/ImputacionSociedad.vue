@@ -1,6 +1,5 @@
 <template>
   <div :class="listado ? 'componente-inline-listado' : 'componente-inline'">
-    <!-- <a-button @click="openModal" class="ant-outlined-indigo me-3" :disabled="elemImputacionDisabled"> -->
     <a-button @click="openModal" class="ant-outlined-indigo me-3">
       Elemento Imputación
       <template #icon>
@@ -162,10 +161,10 @@ const openModal = () => {
   if (st.dt.numPedido.trim() !== '') {
     return message.error('No es posible modificar la imputación porque tiene un pedido asignado', 3);
   }
-  // No dejamos seleccionar elemento de imputación si es tipo 1 y el importe es mayor o igual a 3000  ya que debe tener un pedido asociado
-  if (st.dt.tipoSolicitud === '1' && st.dt.importe >= 3000) {
+  // No dejamos seleccionar elemento de imputación si es tipo 1 y el importe es mayor o igual a 1000  ya que debe tener un pedido asociado
+  if (st.dt.tipoSolicitud === '1' && st.dt.importe >= 1000) {
     return message.error(
-      'Tipo Solicitud "Pago Factura" con importe mayor o igual a 3000, debe indicar un número de pedido',
+      'Tipo Solicitud "Pago Factura" con importe mayor o igual a 1000, debe indicar un número de pedido',
       3,
     );
   }
