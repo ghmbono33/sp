@@ -166,11 +166,7 @@
                 >
                   <template #bodyCell="{ column, text, record }">
                     <template v-if="column.dataIndex !== 'operation'">
-                      <a
-                        :href="obtenerUrlArchivo(text)"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <a :href="obtenerUrlArchivo(text)" target="_blank" rel="noopener noreferrer">
                         {{ text }}
                       </a>
                     </template>
@@ -643,21 +639,7 @@ const validaciones = async () => {
     const nuevoIban = ibanCompleto !== '' && !st.dt.bancos.includes(ibanCompleto);
     Modal.confirm({
       title: 'GUARDAR SOLICITUD DE PAGO',
-      // content: h('div', {
-      //   innerHTML: 'Una vez guardada la solicitud no se podrán modificar los datos. <br> ¿Desea continuar?',
-      // }),
-      // content: createVNode('div', null, [
-      //   createVNode('div', null, 'Una vez guardada la solicitud no se podrán modificar los datos.'),
-      //   createVNode('br', null, ''),
-      //   st.dt.tipoSolicitud !== '3'
-      //     ? (createVNode('div', null, 'Seguidamente deberá subir los archivos adjuntos correspondientes a:'),
-      //       createVNode('br', null, ''),
-      //       createVNode('div', null, ' ✔ Factura pdf'))
-      //     : null,
-      //   nuevoIban ? createVNode('div', null, ' ✔ Certificado de titularidad de la cuenta bancaria') : null,
-      //   createVNode('br', null, ''),
-      //   createVNode('b', null, '¿Desea continuar?'),
-      // ]),
+
       content: createVNode('div', null, [
         createVNode('div', null, 'Una vez guardada la solicitud no se podrán modificar los datos.'),
         createVNode('br'),
@@ -666,10 +648,20 @@ const validaciones = async () => {
           ? [
               createVNode('div', null, 'Seguidamente deberá subir los archivos adjuntos correspondientes a:'),
               createVNode('br'),
-              createVNode('div', null, '✔ Factura pdf'),
+              createVNode('div', null, `✔ ${st.dt.tipoSolicitud !== '4' ? 'Factura PDF' : 'Documento PDF'}`),
+              createVNode('br'),
             ]
           : []),
-
+        ...(st.dt.tipoSolicitud === '2' && st.dt.importe >= 5000
+          ? [
+              createVNode(
+                'div',
+                null,
+                '✔ Se requiere adjuntar pdf del aval bancario de garantía y remitir  original a compras',
+              ),
+            ]
+          : []),
+        createVNode('br'),
         ...(nuevoIban ? [createVNode('div', null, '✔ Certificado de titularidad de la cuenta bancaria')] : []),
 
         createVNode('br'),

@@ -17,10 +17,17 @@
       <RouterView />
     </a-layout-content>
   </a-layout> -->
-  <header>Solicitud de Pago</header>
+  <header>Solicitud de Pago.</header>
 
-  <a-modal v-model:visible="sinAcceso" title="Solicitud de Pago" :footer="null" :closable="false" :maskClosable="false">
-    <h3 style="color: red">No tiene acceso a la aplicación.</h3>
+  <a-modal
+    v-model:visible="sinAcceso"
+    title="Solicitud de Pago"
+    :footer="null"
+    :closable="false"
+    :maskClosable="false"
+    :keyboard="false"
+  >
+    <h3 style="color: red">No tiene acceso a la aplicación</h3>
   </a-modal>
   <div class="contenedor">
     <RouterView />
